@@ -1,8 +1,19 @@
 import React, { Component } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export class Navbar extends Component {
   render() {
+    const menuItems = [
+      "Home",
+      "Business",
+      "Entertainment",
+      "General",
+      "Health",
+      "Science",
+      "Sports",
+      "Technology"
+    ];
+
     return (
       <nav
         className="navbar navbar-expand-lg"
@@ -12,9 +23,16 @@ export class Navbar extends Component {
         }}
       >
         <div className="container-fluid">
-          <Link className="navbar-brand" to="/" style={{ color: 'white', fontWeight: 'bold' }}>
+          {/* Brand link to home */}
+          <NavLink
+            className="navbar-brand"
+            to="/"
+            style={{ color: 'white', fontWeight: 'bold' }}
+          >
             StoryStream
-          </Link>
+          </NavLink>
+
+          {/* Mobile toggle button */}
           <button
             className="navbar-toggler"
             type="button"
@@ -26,13 +44,22 @@ export class Navbar extends Component {
           >
             <span className="navbar-toggler-icon"></span>
           </button>
+
+          {/* Menu links */}
           <div className="collapse navbar-collapse" id="navbarSupportedContent">
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-              {["Home", "Business", "Entertainment", "General", "Health", "Science", "Sports", "Technology"].map((item) => (
+              {menuItems.map((item) => (
                 <li className="nav-item" key={item}>
-                  <Link className="nav-link" to={`/${item.toLowerCase()}`} style={{ color: 'white' }}>
+                  <NavLink
+                    className="nav-link"
+                    to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
+                    style={({ isActive }) => ({
+                      color: isActive ? 'yellow' : 'white',
+                      fontWeight: isActive ? 'bold' : 'normal'
+                    })}
+                  >
                     {item}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -44,3 +71,4 @@ export class Navbar extends Component {
 }
 
 export default Navbar;
+
